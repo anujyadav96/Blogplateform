@@ -1,0 +1,18 @@
+<% var title = 'New Post - BlogSpace' %>
+<%- include('partials/header') %>
+
+<div class="form-page">
+  <h1>Create a New Post</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/posts" method="POST" class="form">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" placeholder="An interesting title..." required />
+
+    <label for="content">Content</label>
+    <textarea id="content" name="content" rows="12" placeholder="Write your post here..." required></textarea>
+
+    <button type="submit" class="btn btn-primary">Publish Post</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

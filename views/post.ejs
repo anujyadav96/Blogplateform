@@ -1,0 +1,52 @@
+<% var title = post.title + ' - BlogSpace' %>
+<%- include('partials/header') %>
+
+<article class="post-detail">
+  <h1><%= post.title %></h1>
+  <div class="post-meta">
+    <span>by <%= post.authorName %></span>
+    <span><%= new Date(post.createdAt).toLocaleString() %></span>
+  </div>
+  <div class="post-content"><%= post.content %></div>
+
+  <% if (user && user.id === post.authorId) { %>
+    <div class="post-actions">
+      <a href="/posts/<%= post.id %>/edit" class="btn btn-secondary">Edit</a>
+      <form action="/posts/<%= post.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this post?');" style="display:inline">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+  <% } %>
+</article>
+
+<section class="comments-section">
+  <h2>Comments (<%= post.comments.length %>)</h2>
+
+  <% if (user) { %>
+    <form action="/posts/<%= post.id %>/comments" method="POST" class="comment-form">
+      <textarea name="content" placeholder="Write a comment..." required></textarea>
+      <button type="submit" class="btn btn-primary">Post Comment</button>
+    </form>
+  <% } else { %>
+    <p class="muted"><a href="/login">Log in</a> to leave a comment.</p>
+  <% } %>
+
+  <div class="comment-list">
+    <% post.comments.slice().reverse().forEach(function(comment) { %>
+      <div class="comment">
+        <div class="comment-meta">
+          <strong><%= comment.authorName %></strong>
+          <span><%= new Date(comment.createdAt).toLocaleString() %></span>
+        </div>
+        <p><%= comment.content %></p>
+        <% if (user && user.id === comment.authorId) { %>
+          <form action="/comments/<%= comment.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this comment?');">
+            <button type="submit" class="btn-link">Delete</button>
+          </form>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
